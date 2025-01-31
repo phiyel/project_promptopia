@@ -34,6 +34,18 @@ const Feed = () => {
         );
         setFilteredPosts(filtered);
     }
+
+    const handleTagClick = (tag) => {
+        setSearchText(tag);
+
+        const filtered = posts.filter(post => 
+            post.prompt.toLowerCase().includes(tag.toLowerCase()) ||
+            post.tag.toLowerCase().includes(tag.toLowerCase()) ||
+            post.creator.username.toLowerCase().includes(tag.toLowerCase())
+        );
+        setFilteredPosts(filtered);
+    };
+
     useEffect(() => {
         const fetchPost = async () => {
             const response = await fetch('/api/prompt');
@@ -60,7 +72,7 @@ const Feed = () => {
         </form>
         <PromptCadList 
             data={filteredPosts} 
-            handleTagClick={(tag) => console.log(tag)}
+            handleTagClick={handleTagClick}
         />
     </section>
   )
