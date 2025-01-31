@@ -5,33 +5,41 @@ import { useRouter } from 'next/navigation';
 import Profile from '@components/Profile';
 
 const MyProfile = () => {
-    const router = useRouter();
     const { data: session } = useSession();
-    
-    const [posts, setPosts] = useState([]);
+    const router = useRouter();
+    const [myPosts, setMyPosts] = useState([]);
+
 
     useEffect(() => {
         const fetchPosts = async () => {
             if (session?.user.id) {
-                const response = await fetch(`/api/users/${session.user.id}/posts`);
+                const response = await fetch(`/api/users/${session?.user.id}/posts`);
                 const data = await response.json();
-                setPosts(data);
+                setMyPosts(data);
             }
         };
 
-        fetchPosts();
-    }, [session]);
+        if (session?.user.id) fetchPosts();
+    }, [session?.user.id]);
 
     const handleEdit = (post) => {
-        router.push(`/edit-prompt?id=${post._id}`);
+        router.push(`/update-prompt?id=${post._id}`);
     };
 
     const handleDelete = async (post) => {
-        const response = await fetch(`/api/prompt/${post._id}`, {
-            method: 'DELETE',
-        });
-        if (response.ok) {
-            setPosts((prevPosts) => prevPosts.filter((p) => p._id !== post._id));
+        const hasConfirmed = confirm('Are you sure you want to delete this post?'); 
+        if (hasConfirmed) {
+            try {
+                const response = await fetch(`/api/prompt/${post._id}`, {
+                    method: 'DELETE',
+                });
+
+                if (response.ok) {
+                  setMyPosts((prevPosts) => prevPosts.filter((p) => p._id !== post._id));
+                }
+            } catch (error) {
+                console.log(error);
+            }
         }
     };
 
@@ -39,7 +47,7 @@ const MyProfile = () => {
         <Profile 
             name="My"
             desc="Welcome to your personalized profile page"
-            data={posts}
+            data={myPosts}
             handleEdit={handleEdit}
             handleDelete={handleDelete}
         />

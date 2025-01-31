@@ -1,10 +1,10 @@
 import { connectDB } from "@utils/database";
 import Prompt from "@models/prompt";
 
-// Read Get Prompt by Id
 export const GET = async (request, { params }) => {
     try {
         await connectDB();
+
         const prompt = await Prompt.findById(params.id).populate('creator');
         if (!prompt) return new Response('Prompt not found', { status: 404 });
 
@@ -14,7 +14,6 @@ export const GET = async (request, { params }) => {
     }
 };
 
-// PATCH (update)
 export const PATCH = async (request, { params }) => {
     const { prompt, tag } = await request.json();
     try {
@@ -32,7 +31,6 @@ export const PATCH = async (request, { params }) => {
     }
 };
 
-// DELETE (delete)
 export const DELETE = async (request, { params }) => {
     try {
         await connectDB();

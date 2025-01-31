@@ -8,6 +8,6 @@ export const GET = async (req) => {
          return new Response(JSON.stringify(prompts), { status: 200 });
 
     } catch (error) {
-        return new Response('Failed to fetch prompts: => ' + error.message, { status: 500 });
+        return new Response('Failed to fetch prompts: => ', { status: 500 });
     }
 };

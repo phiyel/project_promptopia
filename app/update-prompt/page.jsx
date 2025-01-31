@@ -1,16 +1,14 @@
 'use client';
-
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-
 import Form from '@components/Form';
 
-const EditPrompt = () => {
+const UpdatePrompt = () => {
     const router = useRouter();
-    const [searchParams] = useSearchParams();
+    const searchParams = useSearchParams();
     const promptId = searchParams.get('id');
     
-    const [submitting, setSubmitting] = useState(false);
+    const [submitting, setIsSubmitting] = useState(false);
     const [post, setPost] = useState({
         prompt: '',
         tag: '',
@@ -19,16 +17,20 @@ const EditPrompt = () => {
     useEffect(() => {
         const getPromptDetails = async () => {
             const response = await fetch(`/api/prompt/${promptId}`);
-            const data = await response.json();
-            setPost({
-                prompt: data.prompt,
-                tag: data.tag,
-            });
-        }
-        if(promptId) getPromptDetails();
+            if (response.ok) {
+                const data = await response.json();
+                setPost({
+                    prompt: data.prompt || '',
+                    tag: data.tag || '',
+                });
+            } else {
+                console.error('Failed to fetch prompt details');
+            }
+        };
+        if (promptId) getPromptDetails();
     }, [promptId]);
 
-     const updatePrompt = async (e) => {
+    const updatePrompt = async (e) => {
         e.preventDefault();
         setIsSubmitting(true);
     
@@ -51,16 +53,17 @@ const EditPrompt = () => {
         } finally {
           setIsSubmitting(false);
         }
-      };
-  return (
-    <Form 
-        type="Edit"
-        post={post}
-        setPost={setPost}
-        submitting={submitting}
-        handleSubmit={updatePrompt}
-    />
-  )
-}
+    };
 
-export default EditPrompt;
+    return (
+        <Form 
+            type="Edit"
+            post={post}
+            setPost={setPost}
+            submitting={submitting}
+            handleSubmit={updatePrompt}
+        />
+    );
+};
+
+export default UpdatePrompt;
