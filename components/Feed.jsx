@@ -21,9 +21,18 @@ const PromptCadList = ({ data, handleTagClick }) => {
 const Feed = () => {
     const [searchText, setSearchText] = useState('');
     const [posts, setPosts] = useState([]);
+    const [filteredPosts, setFilteredPosts] = useState([]);
 
     const handleSearchChange = (e) => {
-        //setSearchText(e.target.value);
+        const text = e.target.value;
+        setSearchText(text);
+
+        const filtered = posts.filter(post => 
+            post.prompt.toLowerCase().includes(text.toLowerCase()) ||
+            post.tag.toLowerCase().includes(text.toLowerCase()) ||
+            post.creator.username.toLowerCase().includes(text.toLowerCase())
+        );
+        setFilteredPosts(filtered);
     }
     useEffect(() => {
         const fetchPost = async () => {
@@ -31,6 +40,8 @@ const Feed = () => {
             const data = await response.json();
             // handle the data
             setPosts(data);
+            // Initialize filteredPosts with all posts
+            setFilteredPosts(data); 
         };
         fetchPost();
     }, []);
@@ -48,7 +59,7 @@ const Feed = () => {
             />
         </form>
         <PromptCadList 
-            data={posts} 
+            data={filteredPosts} 
             handleTagClick={(tag) => console.log(tag)}
         />
     </section>
