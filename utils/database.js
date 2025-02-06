@@ -21,8 +21,7 @@ export const connectDB = async () => {
         });
 
         isConnected = true;
-        console.log('MongoDB connected');
     } catch (error) {
-        console.log('MongoDB connection error', error);
+        throw new Error('Failed to connect to the database');
     }
 };

@@ -18,6 +18,9 @@ const PromptCard = ({post , handleTagClick, handleEdit, handleDelete}) => {
             setCopied('');
         }, 3000);
     }
+    const handleProfileClick = () => {
+        router.push(`/profile/${post.creator._id}?name=${post.creator.username}`);
+    };
 
     if (!post || !post.creator) {
         return null; // or return a fallback UI
@@ -26,7 +29,7 @@ const PromptCard = ({post , handleTagClick, handleEdit, handleDelete}) => {
   return (
     <div className="prompt_card">
         <div className="flex justify-between items-start gap-5">
-            <div className="flex_1 flex justify-start items-center gap-3 curson-pointer">
+            <div className="flex_1 flex justify-start items-center gap-3 cursor-pointer" onClick={handleProfileClick}>
                 <Image 
                     src={post.creator.image || '/assets/images/client-logo.png'}
                     alt="user_image"
@@ -65,7 +68,7 @@ const PromptCard = ({post , handleTagClick, handleEdit, handleDelete}) => {
             onClick={() => handleTagClick && handleTagClick(post.tag)}>
             #{post.tag}
         </p>
-
+        {/* Edit and Delete buttons */}
         {session?.user.id === post.creator._id && pathName === '/profile' && (
             
             <div className="flex-center mt-5 gap-4 border-t border-gray-100 pt-3">

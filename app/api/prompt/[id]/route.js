@@ -1,24 +1,34 @@
 import { connectDB } from "@utils/database";
 import Prompt from "@models/prompt";
 
-export const GET = async (request, { params }) => {
-    try {
-        await connectDB();
 
-        const prompt = await Prompt.findById(params.id).populate('creator');
+export async function GET(req, context) {
+    await connectDB();
+
+    const params = await context.params;
+    const id = params.id;
+
+    try {
+        const prompt = await Prompt.findById(id).populate('creator');
+
         if (!prompt) return new Response('Prompt not found', { status: 404 });
 
         return new Response(JSON.stringify(prompt), { status: 200 });
     } catch (error) {
         return new Response('Failed to fetch prompt: ' + error.message, { status: 500 });
     }
-};
+}
 
-export const PATCH = async (request, { params }) => {
-    const { prompt, tag } = await request.json();
+
+export async function PATCH(req, context) {
+    await connectDB();
+    const params = await context.params;
+    const id = params.id;
+
+    const { prompt, tag } = await req.json();
     try {
-        await connectDB();
-        const existingPrompt = await Prompt.findById(params.id);
+        
+        const existingPrompt = await Prompt.findById(id);
         if (!existingPrompt) return new Response('Prompt not found', { status: 404 });
 
         existingPrompt.prompt = prompt;
@@ -29,12 +39,15 @@ export const PATCH = async (request, { params }) => {
     } catch (error) {
         return new Response('Failed to update prompt: ' + error.message, { status: 500 });
     }
-};
+}
 
-export const DELETE = async (request, { params }) => {
+export async function DELETE(request, context) {
+    const params = await context.params;
+    const id = params.id;
+
     try {
         await connectDB();
-        const deletedPrompt = await Prompt.findByIdAndDelete(params.id);
+        const deletedPrompt = await Prompt.findByIdAndDelete(id);
         if (!deletedPrompt) return new Response('Prompt not found', { status: 404 });
 
         return new Response('Prompt deleted successfully', { status: 200 });
