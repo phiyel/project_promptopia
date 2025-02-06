@@ -16,16 +16,8 @@ const userSchema = new Schema({
     },
     image: {
         type: String,
-        // default: '/assets/images/default-profile-image.jpg',
     }
-    // password: {
-    //     type: String,
-    //     required: [true, 'Password is required'],
-    //     match: [
-    //         /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[^a-zA-Z0-9]).{8,}$/,
-    //         'Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character',
-    //     ], 
-    // },
+   
 });
 
 

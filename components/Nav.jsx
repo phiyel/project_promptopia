@@ -13,7 +13,6 @@ const Nav = () => {
         const setUpProviders = async () => {
             try {
                 const response = await getProviders();
-                //console.log('Providers response:', response);
                 setProviders(response);
             } catch (error) {
                 console.error('Error fetching providers:', error);
