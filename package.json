@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "prod_start": "next start"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
