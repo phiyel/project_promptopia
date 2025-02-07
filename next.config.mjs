@@ -1,11 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Enable Turbopack
     experimental: {
-        appDir: true,
-        serverComponentsExternalPackages: ['mongoose'],
+       // turbo: true, // Enable Turbopack
     },
+    serverExternalPackages: ['mongoose'],
     images: {
-        domains: ['lh3.googleusercontent.com'],
+       // domains: ['lh3.googleusercontent.com'],
         remotePatterns: [
             {
                 protocol: 'https',
@@ -16,13 +17,13 @@ const nextConfig = {
         ],
         
     },
-    webpack(config) {
-        config.experiments = { 
-            ...config.experiments,
-            topLevelAwait: true 
-        };
-        return config;
-    },
+    // webpack(config) {
+    //     config.experiments = { 
+    //         ...config.experiments,
+    //         topLevelAwait: true 
+    //     };
+    //     return config;
+    // },
 };
 
 export default nextConfig;
